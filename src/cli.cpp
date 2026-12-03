@@ -1,3 +1,5 @@
+#include "sandbox/config.hpp"
+
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -29,7 +31,7 @@ std::string self_dir() {
 
 bool start_terminal(){
 
-    const char* dir = "/home/nuisance/sandbox_terminal";
+    const char* dir = kSandboxDir;
 
     // Create the directory. EEXIST is fine: it was already there.
     if (mkdir(dir, 0755) < 0 && errno != EEXIST) {

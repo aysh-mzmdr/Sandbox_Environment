@@ -4,6 +4,8 @@ project(Sandbox_Environment LANGUAGES CXX)
 
 add_library(sandbox_lib
     src/cli.cpp
+    src/landlock.cpp
+    src/namespace.cpp
 )
 target_include_directories(sandbox_lib PUBLIC include)
 
@@ -17,4 +19,5 @@ target_link_libraries(sandbox PRIVATE sandbox_lib)
 add_executable(start_sandbox
     src/start_sandbox.cpp
 )
+target_link_libraries(start_sandbox PRIVATE sandbox_lib)
 add_dependencies(sandbox start_sandbox)
